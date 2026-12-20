@@ -1,0 +1,1616 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>幕間時光 Between Acts－音樂劇探索</title>
+
+    <meta name="author" content="你的學號 你的姓名">
+    <meta name="keywords" content="音樂劇,劇場,百老匯,音樂劇推薦,表演藝術">
+    <meta name="description" content="幕間時光是一個音樂劇探索網站，提供經典音樂劇介紹、劇場入門知識、觀劇指南及演出資訊。">
+
+    <style>
+        /* ====================
+           全站基本設定
+        ==================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            background-color: #F5F3F0;
+            color: #333333;
+            font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.8;
+        }
+
+        h1, h2, h3 {
+            margin-top: 0;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        /* ====================
+           學號與姓名
+        ==================== */
+
+        .student {
+            background-color: #E8E5E2;
+            padding: 8px 5%;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        /* ====================
+           網頁導覽列
+        ==================== */
+
+        header {
+            background-color: #FFFFFF;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #792D3B;
+            font-family: "Noto Serif TC", "PMingLiU", serif;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            line-height: 1.4;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 4px;
+            font-family: Georgia, serif;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            color: #333333;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #792D3B;
+        }
+
+        /* ====================
+           首頁主視覺 Banner
+        ==================== */
+
+        .banner {
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #F5F3F0;
+
+            background:
+                radial-gradient(
+                    ellipse at top,
+                    #997448 0%,
+                    #43252A 40%,
+                    #211519 85%
+                );
+        }
+
+        /* 左側劇院布幕 */
+
+        .banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 25%;
+            height: 100%;
+
+            background: repeating-linear-gradient(
+                90deg,
+                #39101C,
+                #792D3B 25px,
+                #39101C 50px
+            );
+
+            clip-path: polygon(
+                0 0,
+                100% 0,
+                70% 45%,
+                35% 75%,
+                55% 100%,
+                0 100%
+            );
+        }
+
+        /* 右側劇院布幕 */
+
+        .banner::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 25%;
+            height: 100%;
+
+            background: repeating-linear-gradient(
+                90deg,
+                #39101C,
+                #792D3B 25px,
+                #39101C 50px
+            );
+
+            clip-path: polygon(
+                0 0,
+                100% 0,
+                100% 100%,
+                45% 100%,
+                65% 75%,
+                30% 45%
+            );
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        .banner-small {
+            color: #D3B88B;
+            font-size: 12px;
+            letter-spacing: 5px;
+        }
+
+        .banner h1 {
+            font-family: "Noto Serif TC", "PMingLiU", serif;
+            font-size: 52px;
+            letter-spacing: 10px;
+            margin: 10px 0 0;
+        }
+
+        .banner h2 {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: normal;
+            letter-spacing: 6px;
+            margin: 0;
+        }
+
+        .gold-line {
+            width: 50px;
+            height: 1px;
+            background-color: #B79A65;
+            margin: 20px auto;
+        }
+
+        .banner p {
+            font-size: 16px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .banner-button {
+            display: inline-block;
+            border: 1px solid #B79A65;
+            color: #FFFFFF;
+            padding: 10px 28px;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .banner-button:hover {
+            background-color: #B79A65;
+            color: #211519;
+        }
+
+        /* ====================
+           共用區塊設定
+        ==================== */
+
+        section {
+            padding: 65px 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .english-title {
+            color: #927343;
+            font-family: Georgia, serif;
+            font-size: 13px;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading h2 {
+            color: #792D3B;
+            font-family: "Noto Serif TC", "PMingLiU", serif;
+            font-size: 30px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #777777;
+            font-size: 15px;
+        }
+
+        /* ====================
+           關於我們
+        ==================== */
+
+        .about {
+            background-color: #F5F3F0;
+            text-align: center;
+        }
+
+        .about-text {
+            max-width: 780px;
+            margin: auto;
+            color: #555555;
+            font-size: 16px;
+            line-height: 2.2;
+        }
+
+        .quote {
+            margin: 30px auto 0;
+            color: #792D3B;
+            font-family: "Noto Serif TC", "PMingLiU", serif;
+            font-size: 21px;
+            letter-spacing: 2px;
+        }
+
+        /* ====================
+           認識音樂劇
+        ==================== */
+
+        .introduction {
+            background-color: #E8E5E2;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .intro-card {
+            background-color: #FFFFFF;
+            padding: 30px;
+            text-align: center;
+            border-top: 3px solid #B79A65;
+        }
+
+        .intro-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .intro-card h3 {
+            color: #792D3B;
+            font-size: 20px;
+        }
+
+        .intro-card p {
+            color: #666666;
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+
+        /* ====================
+           經典音樂劇
+        ==================== */
+
+        .musical-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .musical-card {
+            background-color: #FFFFFF;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+            transition: 0.3s;
+        }
+
+        .musical-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        /* 音樂劇封面 */
+
+        .poster {
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #FFFFFF;
+            padding: 20px;
+            font-family: Georgia, serif;
+        }
+
+        .poster-symbol {
+            font-size: 50px;
+            margin-bottom: 12px;
+        }
+
+        .poster-title {
+            font-size: 28px;
+            letter-spacing: 2px;
+            line-height: 1.4;
+        }
+
+        .poster-subtitle {
+            font-size: 11px;
+            letter-spacing: 4px;
+            margin-top: 12px;
+            opacity: 0.8;
+        }
+
+        .phantom {
+            background: radial-gradient(
+                ellipse at top,
+                #555555,
+                #101010 75%
+            );
+        }
+
+        .lesmis {
+            background: linear-gradient(
+                135deg,
+                #172B49,
+                #792D3B
+            );
+        }
+
+        .wicked {
+            background: linear-gradient(
+                135deg,
+                #183E2A,
+                #527C36
+            );
+        }
+
+        .hamilton {
+            background: linear-gradient(
+                135deg,
+                #987237,
+                #302316
+            );
+        }
+
+        .evan {
+            background: linear-gradient(
+                135deg,
+                #72A5C7,
+                #244A71
+            );
+        }
+
+        .lion {
+            background: linear-gradient(
+                135deg,
+                #DAA33B,
+                #9A481C
+            );
+        }
+
+        .musical-info {
+            padding: 22px;
+        }
+
+        .musical-info h3 {
+            color: #792D3B;
+            font-size: 21px;
+            margin-bottom: 2px;
+        }
+
+        .musical-english {
+            color: #888888;
+            font-family: Georgia, serif;
+            font-size: 13px;
+            margin-top: 0;
+        }
+
+        .musical-info p {
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #F0E7E4;
+            color: #792D3B;
+            padding: 3px 10px;
+            margin: 3px 3px 3px 0;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+
+        .more-button {
+            display: inline-block;
+            margin-top: 12px;
+            color: #792D3B;
+            font-size: 14px;
+            border-bottom: 1px solid #B79A65;
+        }
+
+        .more-button:hover {
+            color: #B79A65;
+        }
+
+        /* ====================
+           演出資訊
+        ==================== */
+
+        .shows {
+            background-color: #E8E5E2;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #FFFFFF;
+        }
+
+        th, td {
+            padding: 18px;
+            border-bottom: 1px solid #DDDDDD;
+            text-align: center;
+        }
+
+        th {
+            background-color: #792D3B;
+            color: #FFFFFF;
+            font-weight: normal;
+        }
+
+        td {
+            font-size: 15px;
+        }
+
+        tr:hover td {
+            background-color: #F9F6F3;
+        }
+
+        .ticket-button {
+            display: inline-block;
+            background-color: #792D3B;
+            color: #FFFFFF;
+            padding: 7px 18px;
+            border-radius: 3px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .ticket-button:hover {
+            background-color: #A04A59;
+        }
+
+        .notice {
+            color: #777777;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* ====================
+           劇場入門指南
+        ==================== */
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .guide-card {
+            text-align: center;
+            background-color: #FFFFFF;
+            padding: 30px 25px;
+            border: 1px solid #E3DEDA;
+            border-radius: 5px;
+        }
+
+        .guide-icon {
+            font-size: 42px;
+        }
+
+        .guide-card h3 {
+            color: #792D3B;
+            font-size: 20px;
+            margin: 12px 0;
+        }
+
+        .guide-card p {
+            color: #666666;
+            font-size: 14px;
+        }
+
+        /* ====================
+           品牌理念
+        ==================== */
+
+        .message {
+            background-color: #792D3B;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 55px 25px;
+        }
+
+        .message h2 {
+            font-family: "Noto Serif TC", "PMingLiU", serif;
+            font-size: 28px;
+            letter-spacing: 3px;
+        }
+
+        .message p {
+            color: #E8D7D2;
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* ====================
+           常見問題
+        ==================== */
+
+        .faq-list {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        details {
+            background-color: #FFFFFF;
+            margin-bottom: 15px;
+            padding: 18px 22px;
+            border-left: 3px solid #B79A65;
+        }
+
+        summary {
+            cursor: pointer;
+            color: #792D3B;
+            font-weight: bold;
+        }
+
+        details p {
+            color: #666666;
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+
+        /* ====================
+           聯絡我們
+        ==================== */
+
+        .contact {
+            background-color: #E8E5E2;
+        }
+
+        form {
+            max-width: 650px;
+            margin: auto;
+            padding: 35px;
+            background-color: #FFFFFF;
+            border-radius: 5px;
+        }
+
+        label {
+            display: block;
+            font-size: 15px;
+            font-weight: bold;
+            color: #555555;
+            margin-bottom: 7px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #CCCCCC;
+            border-radius: 3px;
+            background-color: #FAFAFA;
+            font-family: inherit;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 1px solid #B79A65;
+            border-color: #B79A65;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            background-color: #792D3B;
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 16px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-button:hover {
+            background-color: #A04A59;
+        }
+
+        #form-message {
+            color: #792D3B;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* ====================
+           網頁頁尾
+        ==================== */
+
+        footer {
+            background-color: #292626;
+            color: #D8D0CA;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer h2 {
+            font-family: "Noto Serif TC", "PMingLiU", serif;
+            color: #FFFFFF;
+            letter-spacing: 4px;
+            margin-bottom: 0;
+        }
+
+        footer .footer-english {
+            font-family: Georgia, serif;
+            color: #B79A65;
+            letter-spacing: 4px;
+            font-size: 13px;
+        }
+
+        footer p {
+            font-size: 13px;
+        }
+
+        .footer-links {
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: #D8D0CA;
+            margin: 0 10px;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: #B79A65;
+        }
+
+        .copyright {
+            border-top: 1px solid #504747;
+            padding-top: 20px;
+            margin-top: 25px;
+        }
+
+        /* ====================
+           回到頂端按鈕
+        ==================== */
+
+        .back-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            background-color: #792D3B;
+            color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+
+        .back-top:hover {
+            background-color: #B79A65;
+        }
+
+        /* ====================
+           響應式網頁設計
+        ==================== */
+
+        @media screen and (max-width: 900px) {
+
+            nav {
+                justify-content: center;
+            }
+
+            .logo {
+                text-align: center;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .musical-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .intro-grid,
+            .guide-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+
+            section {
+                padding: 40px 20px;
+            }
+
+            .banner h1 {
+                font-size: 36px;
+                letter-spacing: 5px;
+            }
+
+            .banner h2 {
+                font-size: 18px;
+            }
+
+            .banner p {
+                font-size: 13px;
+            }
+
+            .banner-small {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .banner::before,
+            .banner::after {
+                width: 15%;
+            }
+
+            nav ul {
+                gap: 10px 15px;
+            }
+
+            nav ul li a {
+                font-size: 13px;
+            }
+
+            .musical-grid,
+            .intro-grid,
+            .guide-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 25px;
+            }
+
+            .message h2 {
+                font-size: 22px;
+            }
+
+            form {
+                padding: 22px;
+            }
+
+            th, td {
+                padding: 12px;
+                font-size: 13px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body id="top">
+
+    <!-- 學號及姓名 -->
+
+    <div class="student">
+        <strong>學號：U1258008　姓名：陳姿吟</strong>
+    </div>
+
+    <!-- 網頁導覽列 -->
+
+    <header>
+
+        <nav>
+
+            <a href="#top" class="logo">
+                幕間時光
+                <span>BETWEEN ACTS</span>
+            </a>
+
+            <ul>
+                <li><a href="#top">首頁</a></li>
+                <li><a href="#about">關於我們</a></li>
+                <li><a href="#introduction">認識音樂劇</a></li>
+                <li><a href="#musicals">經典劇目</a></li>
+                <li><a href="#shows">演出資訊</a></li>
+                <li><a href="#guide">劇場指南</a></li>
+                <li><a href="#contact">聯絡我們</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- 首頁主視覺 -->
+
+    <div class="banner">
+
+        <div class="banner-content">
+
+            <div class="banner-small">
+                WELCOME TO THE THEATRE
+            </div>
+
+            <h1>幕間時光</h1>
+
+            <h2>Between Acts</h2>
+
+            <div class="gold-line"></div>
+
+            <p>每一次開幕，都是一場不同的人生。</p>
+
+            <a href="#musicals" class="banner-button">
+                探索音樂劇
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- 關於我們 -->
+
+    <section class="about" id="about">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="english-title">ABOUT US</div>
+                <h2>關於幕間時光</h2>
+            </div>
+
+            <div class="about-text">
+
+                <p>
+                    音樂劇不只是一場表演，更是一種透過音樂、
+                    故事與角色探索世界的方式。
+                    每一部作品都承載著不同的文化、情感與人生經歷，
+                    讓我們在短短幾個小時內，
+                    感受不同角色的喜怒哀樂。
+                </p>
+
+                <p>
+                    幕間時光是一個專為音樂劇愛好者及劇場新手
+                    打造的探索平台。我們希望透過經典劇目介紹、
+                    演出資訊及劇場入門指南，
+                    讓更多人有機會走進劇場，
+                    發現音樂劇的魅力。
+                </p>
+
+                <div class="quote">
+                    「在舞台上，看見不一樣的人生。」
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 認識音樂劇 -->
+
+    <section class="introduction" id="introduction">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="english-title">WHAT IS MUSICAL?</div>
+                <h2>認識音樂劇</h2>
+                <p>透過三種表演元素，感受舞台藝術的魅力。</p>
+            </div>
+
+            <div class="intro-grid">
+
+                <div class="intro-card">
+                    <div class="intro-icon">♫</div>
+                    <h3>音樂 Music</h3>
+                    <p>
+                        透過歌曲與旋律傳遞角色的情感，
+                        讓觀眾更加深入理解故事與人物內心。
+                    </p>
+                </div>
+
+                <div class="intro-card">
+                    <div class="intro-icon">🎭</div>
+                    <h3>戲劇 Drama</h3>
+                    <p>
+                        透過角色塑造、對白與劇情發展，
+                        呈現不同的人生故事與情感變化。
+                    </p>
+                </div>
+
+                <div class="intro-card">
+                    <div class="intro-icon">✦</div>
+                    <h3>舞蹈 Dance</h3>
+                    <p>
+                        結合肢體動作、舞台設計與燈光效果，
+                        創造具有感染力的視覺體驗。
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 經典音樂劇介紹 -->
+
+    <section id="musicals">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="english-title">MUSICAL COLLECTION</div>
+                <h2>經典音樂劇探索</h2>
+                <p>每一部作品，都是一段值得細細品味的故事。</p>
+            </div>
+
+            <div class="musical-grid">
+
+                <!-- 歌劇魅影 -->
+
+                <article class="musical-card">
+
+                    <div class="poster phantom">
+                        <div class="poster-symbol">🎭</div>
+                        <div class="poster-title">
+                            The Phantom<br>of the Opera
+                        </div>
+                        <div class="poster-subtitle">LOVE & MYSTERY</div>
+                    </div>
+
+                    <div class="musical-info">
+
+                        <h3>歌劇魅影</h3>
+                        <p class="musical-english">
+                            The Phantom of the Opera
+                        </p>
+
+                        <span class="tag">愛情</span>
+                        <span class="tag">懸疑</span>
+                        <span class="tag">經典</span>
+
+                        <p>
+                            隱藏在巴黎歌劇院地下的神秘魅影，
+                            對年輕女歌手克莉絲汀產生深刻的情感，
+                            展開一段關於愛情、執著與孤獨的故事。
+                        </p>
+
+                        <a href="https://www.thephantomoftheopera.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="more-button">
+                            探索更多 →
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- 悲慘世界 -->
+
+                <article class="musical-card">
+
+                    <div class="poster lesmis">
+                        <div class="poster-symbol">⚑</div>
+                        <div class="poster-title">
+                            Les Misérables
+                        </div>
+                        <div class="poster-subtitle">HOPE & REDEMPTION</div>
+                    </div>
+
+                    <div class="musical-info">
+
+                        <h3>悲慘世界</h3>
+                        <p class="musical-english">Les Misérables</p>
+
+                        <span class="tag">歷史</span>
+                        <span class="tag">革命</span>
+                        <span class="tag">救贖</span>
+
+                        <p>
+                            以十九世紀法國為背景，
+                            描述尚萬強在困境中尋找救贖的歷程，
+                            探討正義、愛與人性的價值。
+                        </p>
+
+                        <a href="https://www.lesmis.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="more-button">
+                            探索更多 →
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- 女巫前傳 -->
+
+                <article class="musical-card">
+
+                    <div class="poster wicked">
+                        <div class="poster-symbol">✦</div>
+                        <div class="poster-title">WICKED</div>
+                        <div class="poster-subtitle">FRIENDSHIP & IDENTITY</div>
+                    </div>
+
+                    <div class="musical-info">
+
+                        <h3>女巫前傳</h3>
+                        <p class="musical-english">Wicked</p>
+
+                        <span class="tag">友情</span>
+                        <span class="tag">奇幻</span>
+                        <span class="tag">自我認同</span>
+
+                        <p>
+                            重新詮釋《綠野仙蹤》中的女巫故事，
+                            透過兩位女巫的友情與不同選擇，
+                            探討偏見、勇氣與自我認同。
+                        </p>
+
+                        <a href="https://wickedthemusical.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="more-button">
+                            探索更多 →
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- 漢密爾頓 -->
+
+                <article class="musical-card">
+
+                    <div class="poster hamilton">
+                        <div class="poster-symbol">★</div>
+                        <div class="poster-title">HAMILTON</div>
+                        <div class="poster-subtitle">HISTORY & AMBITION</div>
+                    </div>
+
+                    <div class="musical-info">
+
+                        <h3>漢密爾頓</h3>
+                        <p class="musical-english">Hamilton</p>
+
+                        <span class="tag">歷史</span>
+                        <span class="tag">夢想</span>
+                        <span class="tag">嘻哈</span>
+
+                        <p>
+                            結合嘻哈音樂與美國歷史，
+                            描述亞歷山大・漢密爾頓的人生經歷，
+                            展現夢想、野心與人生選擇。
+                        </p>
+
+                        <a href="https://hamiltonmusical.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="more-button">
+                            探索更多 →
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- 親愛的艾文漢森 -->
+
+                <article class="musical-card">
+
+                    <div class="poster evan">
+                        <div class="poster-symbol">✉</div>
+                        <div class="poster-title">
+                            Dear Evan<br>Hansen
+                        </div>
+                        <div class="poster-subtitle">GROWTH & CONNECTION</div>
+                    </div>
+
+                    <div class="musical-info">
+
+                        <h3>親愛的艾文漢森</h3>
+                        <p class="musical-english">Dear Evan Hansen</p>
+
+                        <span class="tag">青春</span>
+                        <span class="tag">成長</span>
+                        <span class="tag">人際關係</span>
+
+                        <p>
+                            描述一名高中生在人際關係中的孤獨與掙扎，
+                            透過一場意外的謊言，
+                            探索歸屬感、真誠與自我接納。
+                        </p>
+
+                        <a href="https://dearevanhansen.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="more-button">
+                            探索更多 →
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- 獅子王 -->
+
+                <article class="musical-card">
+
+                    <div class="poster lion">
+                        <div class="poster-symbol">☀</div>
+                        <div class="poster-title">
+                            THE LION KING
+                        </div>
+                        <div class="poster-subtitle">LIFE & COURAGE</div>
+                    </div>
+
+                    <div class="musical-info">
+
+                        <h3>獅子王</h3>
+                        <p class="musical-english">The Lion King</p>
+
+                        <span class="tag">家庭</span>
+                        <span class="tag">勇氣</span>
+                        <span class="tag">責任</span>
+
+                        <p>
+                            透過小獅子辛巴的成長旅程，
+                            結合獨特的舞台設計與音樂，
+                            呈現生命循環、勇氣與責任的意義。
+                        </p>
+
+                        <a href="https://lionking.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="more-button">
+                            探索更多 →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 演出資訊 -->
+
+    <section class="shows" id="shows">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="english-title">UPCOMING SHOWS</div>
+                <h2>演出資訊</h2>
+                <p>尋找下一場值得期待的劇場旅程。</p>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>演出平台</th>
+                            <th>演出類型</th>
+                            <th>演出時間</th>
+                            <th>查詢資訊</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>OPENTIX 兩廳院文化生活</td>
+                            <td>音樂劇、戲劇</td>
+                            <td>依官方公告</td>
+                            <td>
+                                <a href="https://www.opentix.life/"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="ticket-button">
+                                    前往查詢
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>udn 售票網</td>
+                            <td>音樂劇、表演藝術</td>
+                            <td>依官方公告</td>
+                            <td>
+                                <a href="https://tickets.udnfunlife.com/"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="ticket-button">
+                                    前往查詢
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>拓元售票系統</td>
+                            <td>藝文演出、活動</td>
+                            <td>依官方公告</td>
+                            <td>
+                                <a href="https://tixcraft.com/"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="ticket-button">
+                                    前往查詢
+                                </a>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="notice">
+                ※ 實際演出日期、場次、票價及購票資訊，
+                請以各售票平台公告為準。
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- 劇場入門指南 -->
+
+    <section id="guide">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="english-title">THEATRE GUIDE</div>
+                <h2>第一次走進劇場</h2>
+                <p>不需要任何經驗，也能享受一場精彩的演出。</p>
+            </div>
+
+            <div class="guide-grid">
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">🎫</div>
+
+                    <h3>購票指南</h3>
+
+                    <p>
+                        透過官方售票平台查詢演出場次、
+                        票價與座位資訊，並依照自己的預算
+                        選擇適合的票券。
+                    </p>
+
+                </div>
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">💺</div>
+
+                    <h3>座位選擇</h3>
+
+                    <p>
+                        中央座位通常能獲得較完整的舞台視野，
+                        也可以依照個人預算與觀看習慣，
+                        選擇不同區域的座位。
+                    </p>
+
+                </div>
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">📖</div>
+
+                    <h3>觀劇禮儀</h3>
+
+                    <p>
+                        建議提前抵達劇場、將手機調為靜音，
+                        演出期間避免交談及使用手機，
+                        並遵守劇場的拍攝規定。
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 品牌理念 -->
+
+    <div class="message">
+
+        <h2>人生有許多故事，舞台讓我們相遇。</h2>
+
+        <p>
+            透過音樂劇，我們看見不同的生活方式，
+            也重新認識自己與這個世界。
+        </p>
+
+    </div>
+
+    <!-- 常見問題 -->
+
+    <section id="faq">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="english-title">FAQ</div>
+                <h2>常見問題</h2>
+                <p>關於第一次欣賞音樂劇，你可能想知道的事。</p>
+            </div>
+
+            <div class="faq-list">
+
+                <details>
+                    <summary>沒有看過音樂劇，可以直接去看嗎？</summary>
+                    <p>
+                        當然可以！不需要具備專業的音樂或戲劇知識，
+                        可以先選擇自己感興趣的故事與作品。
+                    </p>
+                </details>
+
+                <details>
+                    <summary>英文不好，也能欣賞國外音樂劇嗎？</summary>
+                    <p>
+                        可以先閱讀劇情簡介，了解故事背景。
+                        部分來臺演出的外語音樂劇會提供中文字幕，
+                        實際情況請參考主辦單位公告。
+                    </p>
+                </details>
+
+                <details>
+                    <summary>看音樂劇需要穿正式服裝嗎？</summary>
+                    <p>
+                        一般演出通常沒有特別的正式服裝要求，
+                        穿著整潔、舒適且得體即可。
+                    </p>
+                </details>
+
+                <details>
+                    <summary>音樂劇演出通常需要多久？</summary>
+                    <p>
+                        不同作品的演出時間有所差異，
+                        許多完整音樂劇約為兩至三小時，
+                        部分作品會安排中場休息。
+                    </p>
+                </details>
+
+                <details>
+                    <summary>演出期間可以拍照或錄影嗎？</summary>
+                    <p>
+                        多數劇場禁止在正式演出期間拍照及錄影，
+                        請遵守主辦單位及劇場的相關規定。
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 聯絡我們 -->
+
+    <section class="contact" id="contact">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="english-title">CONTACT US</div>
+                <h2>與我們分享你的故事</h2>
+                <p>
+                    有喜歡的音樂劇、觀劇心得或任何建議？
+                    歡迎與我們分享。
+                </p>
+            </div>
+
+            <form id="contact-form">
+
+                <label for="name">姓名</label>
+
+                <input type="text"
+                       id="name"
+                       name="name"
+                       placeholder="請輸入你的姓名"
+                       required>
+
+                <label for="email">電子郵件</label>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="請輸入你的電子郵件"
+                       required>
+
+                <label for="favorite">你最喜歡的音樂劇</label>
+
+                <select id="favorite" name="favorite" required>
+
+                    <option value="">請選擇音樂劇</option>
+                    <option value="phantom">歌劇魅影</option>
+                    <option value="lesmis">悲慘世界</option>
+                    <option value="wicked">女巫前傳</option>
+                    <option value="hamilton">漢密爾頓</option>
+                    <option value="evan">親愛的艾文漢森</option>
+                    <option value="lion">獅子王</option>
+                    <option value="other">其他音樂劇</option>
+                    <option value="beginner">尚未接觸音樂劇</option>
+
+                </select>
+
+                <label for="message">留言與心得</label>
+
+                <textarea id="message"
+                          name="message"
+                          placeholder="分享你的觀劇心得或想了解的內容..."
+                          required></textarea>
+
+                <button type="submit" class="submit-button">
+                    送出留言
+                </button>
+
+                <p id="form-message" aria-live="polite"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- 網頁頁尾 -->
+
+    <footer>
+
+        <h2>幕間時光</h2>
+
+        <div class="footer-english">BETWEEN ACTS</div>
+
+        <p>讓故事延續，讓感動不散場。</p>
+
+        <div class="footer-links">
+
+            <a href="#about">關於我們</a>
+            <a href="#musicals">經典劇目</a>
+            <a href="#guide">劇場指南</a>
+            <a href="#faq">常見問題</a>
+            <a href="#contact">聯絡我們</a>
+
+        </div>
+
+        <div class="copyright">
+
+            <p>Copyright © 2026 Between Acts.</p>
+
+            <p>國立聯合大學｜數位行銷實務課程網頁設計練習</p>
+
+            <p>本網站僅供課堂學習與非商業用途。</p>
+
+        </div>
+
+    </footer>
+
+    <!-- 回到頂端 -->
+
+    <a href="#top" class="back-top" title="回到頂端" aria-label="回到頂端">
+        ↑
+    </a>
+
+    <!-- JavaScript 表單示範 -->
+
+    <script>
+
+        const form = document.getElementById("contact-form");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            document.getElementById("form-message").textContent =
+                "感謝你的分享！此表單為課堂練習，資料並未實際傳送。";
+
+            form.reset();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
